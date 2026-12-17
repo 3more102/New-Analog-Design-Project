@@ -20,15 +20,10 @@ VSS vss 0 0
 XOPAMP vinp vinn vout vdd vss opamp_two_stage
 
 * === Input Stimulus ===
-* Set common-mode to 0.9V (mid-rail) with tiny differential offset
-* for open-loop gain measurement via .tf
+* Bias both inputs at 0.9 V; apply a unit differential AC phasor.
 VCM vcm 0 DC 0.9
-VCMP vinp vcm DC 0 DC 0    ; positive input at VCM
-VCMM vinn vcm DC 0 DC 0    ; negative input at VCM
-
-* Small differential signal for AC analysis
-VAC_P vinp vcm AC 0.5
-VAC_N vinn vcm AC -0.5
+VCMP vinp vcm DC 0 AC 0.5 0
+VCMM vinn vcm DC 0 AC 0.5 180
 
 * === Load ===
 CL vout 0 5p
