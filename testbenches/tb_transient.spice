@@ -27,8 +27,8 @@ XOPAMP vinp vinn vout vdd vss opamp_two_stage
 
 VCM vcm 0 DC 0.9
 
-* Square wave on positive input
-VPUL vinp vcm PULSE(0.2 1.6 1u 1n 1n 4u 10u)
+* Absolute positive-input levels; do not add the 0.9 V reference.
+VPUL vinp 0 PULSE(0.2 1.6 1u 1n 1n 5u 10u)
 
 * Negative input at constant CM
 VN vinn vcm DC 0
